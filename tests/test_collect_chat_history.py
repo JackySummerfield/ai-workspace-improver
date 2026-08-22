@@ -177,6 +177,14 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(state["sources"]["codex"]["reviewed_segments"], {})
             self.assertIn(review_id, state["pending_reviews"])
 
+    def test_accept_non_pending_snapshot_does_not_remove_it(self):
+        state = COLLECTOR.default_state()
+        snapshot = {"status": "accepted", "todo_ref": "P-07"}
+        state["pending_reviews"]["review-1"] = snapshot
+
+        self.assertFalse(COLLECTOR.accept_review_snapshot(state, "review-1", "P-07"))
+        self.assertIs(state["pending_reviews"]["review-1"], snapshot)
+
     def test_lifecycle_index_exposes_only_accepted_reports(self):
         with tempfile.TemporaryDirectory() as directory:
             state_file = Path(directory) / "review_state.json"
@@ -304,6 +312,14 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(state["sources"]["codex"]["reviewed_segments"], {})
             self.assertEqual(state["completed_reviews"], 0)
             self.assertEqual(len(COLLECTOR.collect_sessions("codex", state, 90, 300, codex_files=[transcript])), 1)
+
+    def test_discard_non_pending_snapshot_does_not_remove_it(self):
+        state = COLLECTOR.default_state()
+        snapshot = {"status": "rejected"}
+        state["pending_reviews"]["review-1"] = snapshot
+
+        self.assertFalse(COLLECTOR.discard_review_snapshot(state, "review-1"))
+        self.assertIs(state["pending_reviews"]["review-1"], snapshot)
 
     def test_legacy_w2_cadence_cli_is_rejected_without_changing_w1_state(self):
         with tempfile.TemporaryDirectory() as directory:

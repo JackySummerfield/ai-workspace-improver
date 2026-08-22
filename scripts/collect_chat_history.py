@@ -786,9 +786,10 @@ def create_review_snapshot(state: dict[str, Any], sessions: Iterable[ReviewSessi
 
 def discard_review_snapshot(state: dict[str, Any], review_id: str, state_file: str | Path | None = None) -> bool:
     """Reject a pending report without advancing any transcript cursor."""
-    snapshot = state["pending_reviews"].pop(review_id, None)
+    snapshot = state["pending_reviews"].get(review_id)
     if not isinstance(snapshot, dict) or snapshot.get("status", "pending") != "pending":
         return False
+    state["pending_reviews"].pop(review_id)
     snapshot["status"] = "rejected"
     snapshot["rejected_at"] = utc_now().isoformat()
     if state_file is not None:
@@ -837,9 +838,10 @@ def accept_review_snapshot(
             return False
     else:
         relative_report = Path(report_path) if report_path is not None else None
-    snapshot = state["pending_reviews"].pop(review_id, None)
+    snapshot = state["pending_reviews"].get(review_id)
     if not isinstance(snapshot, dict) or snapshot.get("status", "pending") != "pending":
         return False
+    state["pending_reviews"].pop(review_id)
     snapshot["status"] = "accepted"
     snapshot["accepted_at"] = utc_now().isoformat()
     snapshot["todo_ref"] = todo_ref
