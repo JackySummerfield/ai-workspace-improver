@@ -1,6 +1,25 @@
 # Skill Creation Conventions
 
-Standards for creating new skills through the `ai-workspace-improver` workflow. These conventions ensure quality, portability, and safety for any skill published to a public repository.
+Standards for creating new Skills through the `ai-workspace-improver` workflow.
+These conventions ensure mature open-source quality, portability, and safety
+for a Skill that may be published to a public repository.
+
+This is a Skill-specific supplement, not a replacement for the Workspace-wide
+README Standard at `vault/policies/readme-conventions.md`. Apply the shared
+README standard first, then apply the additional Skill requirements below.
+The repository-level lifecycle rules remain in
+`vault/policies/repository-conventions.md`.
+
+The system `skill-creator` is the low-level Codex Skill creation and validation
+guide. This document is the higher-level product standard for a usable,
+maintainable, privacy-safe, and release-ready Skill. A new Skill may incubate
+in the personal workspace, but its quality target starts at the mature
+open-source level.
+
+If the system guide says that a minimal runtime Skill bundle does not need a
+README, that applies to the runtime bundle itself. A Skill maintained as a
+repository or prepared for public release still needs the user-facing README
+required by this document and the workspace-wide standard.
 
 ## Content Safety
 
@@ -43,11 +62,13 @@ Follow the [Agent Skills specification](https://agentskills.io/):
 ---
 name: skill-name          # lowercase, hyphens only, matches directory name, max 64 chars
 description: '...'        # what it does + when to use it, max 1024 chars
-argument-hint: '...'      # hint for slash command input (optional)
-user-invocable: true      # appears in / menu (default: true)
-disable-model-invocation: false  # agent can auto-load (default: false)
 ---
 ```
+
+Keep portable Skill frontmatter to `name` and `description`. Platform-specific
+fields belong only in a platform adapter or interface metadata file when that
+platform explicitly supports them; do not assume they are portable across
+Copilot, Codex, and other Agent Skills clients.
 
 ### Required Body Sections
 
@@ -58,42 +79,55 @@ disable-model-invocation: false  # agent can auto-load (default: false)
 
 ### Referencing Resources
 
-- Use relative Markdown links: `[template](./references/template.md)`
-- Only referenced files get loaded into context — unreferenced files are invisible
+- Use relative Markdown links from `SKILL.md`, for example
+  `references/template.md`, and verify that every linked file exists.
+- Link each workflow or reference directly from `SKILL.md` so the agent knows
+  when it should be loaded.
 - Keep resource files in a `references/` subdirectory
 
-## README Structure
+## Skill README requirements
 
-Follow [Best-README-Template](https://github.com/othneildrew/Best-README-Template):
+Follow the Workspace-wide README Standard at the workspace canonical path
+`vault/policies/readme-conventions.md` for the complete user-facing structure.
+The public Skill repository must keep the applicable requirements self-contained
+and must not rely on a link into the private workspace. A Skill README must
+additionally make the following Skill-specific facts clear:
 
-### Required Sections
+### Required sections
 
 | Section | Content |
 |---------|---------|
-| Title + badges | Name, VS Code version, language, license |
+| Title + badges | Skill name, purpose, and project-relevant client/runtime/tool/version/license facts |
 | About | One-paragraph purpose statement |
 | Getting Started | Prerequisites, clone command, first-run instructions |
 | Usage | Trigger phrases and expected behavior |
 | Workflow Overview | Mermaid diagram or numbered step summary |
 
-### Optional Sections
+### Optional sections
 
 - **Output Examples** — in collapsible `<details>` blocks
 - **Roadmap** — planned improvements
 - **Contributing** — if accepting PRs
 - **Acknowledgments** — references and inspiration
 
-### Style Rules
+### Skill README style rules
 
 - Bilingual OK (separate Chinese + English README files)
 - Examples show the pattern, not exhaustive cases
 - Long output samples go in collapsible sections
+- Keep Chinese and English README structure, capability status, triggers,
+  limitations, and public-export boundary aligned.
+- Use badges that are factual and relevant to the Skill. VS Code may be one
+  supported client, but it is not a universal or mandatory badge.
+- Keep migration history, internal implementation notes, and private workspace
+  details out of the user-facing README unless they affect installation or use.
 
-## Versioning
+## Versioning (when publishing releases)
 
 - [SemVer](https://semver.org/): MAJOR.MINOR.PATCH
 - Git tags with `v` prefix: `v1.2.0`
-- CHANGELOG.md per [Keep a Changelog](https://keepachangelog.com/)
+- Add a public CHANGELOG only when release history is useful to users; do not
+  create one as mandatory Skill runtime content.
 
 ## License
 
