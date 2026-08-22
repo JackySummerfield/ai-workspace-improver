@@ -2,163 +2,100 @@
 
 # 🔄 AI Workspace Improver
 
-### 把 AI 会话经验沉淀为更好的 Skills、规则与知识，而不是更多上下文债务
+#### 从真实使用中发现问题，让个人 AI Workspace 持续变好
 
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Skill-000000?logo=githubcopilot)](https://github.com/features/copilot)
-[![OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-Compatible-412991?logo=openai)](https://openai.com/codex/)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-Compatible-000?style=for-the-badge&logo=githubcopilot&logoColor=white)
+![OpenAI Codex](https://img.shields.io/badge/OpenAI_Codex-Compatible-111?style=for-the-badge&logo=openai&logoColor=white)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+[选择 Workflow](#-选择-workflow) · [快速开始](#-快速开始) · [报告与验收](#-报告与验收) · [Roadmap](#-roadmap)
 
 中文 · [English](README.en.md)
-
-[为什么需要它](#-为什么需要它) · [它能做什么](#-它能做什么) · [快速开始](#-快速开始) · [工作流](#-工作流) · [隐私与边界](#-隐私与边界)
 
 </div>
 
 ---
 
-## 🤔 为什么需要它
+`ai-workspace-improver` 是个人 AI Workspace 的持续改进入口。它从历史会话和当前资产中发现真实痛点，分析 Token 使用，并把值得保留的经验交给合适的知识或内容流程。
 
-AI 助手的每次协作都会留下信号：反复重试的工具调用、没有命中的 skill、过长的规则、过期的知识链接、被 sandbox 或网络阻塞的工作流。它们很有价值，却通常散落在聊天记录、配置目录和 wiki 中，最后变成没人维护的上下文债务。
+它的基本原则很简单：一次只处理一个问题域，先提交可判断的报告，用户验收后再把未解决事项写入 Todo。复盘和修复分开进行，避免长任务因上下文不足而半途而废。
 
-`ai-workspace-improver` 是一个本地优先的治理 skill。它在你主动触发时复盘本机 Copilot 和 Codex 会话，同时检查管理中的 skills、共享规则、个人知识库和 workspace 结构。它交付可核查的建议，而不是自动“优化”你的环境。
+## 📋 选择 Workflow
 
-你会得到的是：一次完整、直接显示在当前对话里的审查；清楚的覆盖缺口；以及由你逐项决定是否执行的最小改动方案。
+| Workflow | 适合什么时候用 | 结果 | 状态 |
+|----------|----------------|------|------|
+| **W1 会话与协作复盘** | 回顾近期对话、项目协作或 Skill 使用体验 | 用户痛点、反复纠正、资产缺口和新需求 | **Stable core** |
+| **W2 AI Asset Health Check** | 检查 Skill、prompt、agent、guidance、文档和仓库 | 冲突、冗余、同步 drift 与卫生问题 | **Beta** |
+| **W3 Token 效率分析** | 找出高消耗任务及可验证的省 Token 方法 | 消耗模式、原因判断和优化实验 | **Beta** |
+| **W4 知识与内容整理** | 整理选定的 Idea、经验或 AI bad case | Todo、长期笔记或内容草稿 | **Planned** |
+| **W5 Improver 演进评审** | 审查本 Skill 的能力、优先级和 Roadmap | 成熟度判断与后续建设计划 | **Beta** |
 
-## ✨ 它能做什么
+每次任务只运行一个 Workflow。W1、W3 和 W4 可以观察同一时期的会话，但状态彼此独立；W2 可以单独或定期运行；W5 根据重要反馈和里程碑执行。只有出现明确关联证据时，才会建议在新任务中继续其他 Workflow。
 
-| 你想解决的问题 | 触发方式 | 它会交付什么 |
-| --- | --- | --- |
-| 今天的 AI 协作哪里卡住了？ | `每日回顾`、`自我改进` | 归并后的会话覆盖、运行摩擦、已验证发现与下一步建议 |
-| skill 和规则是否真的有用？ | `技能优化`、`skill review` | 触发词、职责、工作流和知识落点的改进候选 |
-| token 花在哪里、数据是否可信？ | `token分析`、`token review` | 精确会话归因的 token 覆盖与聚合；没有数据时明确说明缺口 |
-| workspace 是否开始变乱？ | `工作区诊断`、`workspace health` | 规则作用域、skill 元数据、wiki 索引/链接与受管资产检查 |
-| 我想做一次深度资产体检 | `资产审计`，或加 `assets` | 受管 skills 与个人 wiki 的冗余、错位、陈旧内容候选 |
-
-### 它关注的信号
-
-- 逻辑会话中的失败重试、未闭环交付、工具缺口与可复用经验
-- sandbox 权限拒绝、网络/fetch 失败、非零退出、权限升级及最终恢复状态
-- skill 的触发词、职责与工作流是否重复、过窄或错位
-- 共享 guidance 是否混入项目规则，个人 wiki 是否存在坏链接、陈旧路径或索引不一致
-- 在可用时，按精确 session ID 归因的输入、缓存、输出和 reasoning token
-
-PlantSim 本地帮助库被视为 `plantsim-agent` 的附属资产：只检查其声明、索引、检索配置和包结构，不把它当作个人知识库，也不会整体载入上下文。
+完整关系见 [Roadmap](docs/roadmap.md#workflow-关系与执行模型)。
 
 ## 🚀 快速开始
 
-### 1. 安装
-
-将本仓库放入你的 AI assistant 可发现的 skill 目录。使用共享 `.agents` 目录的环境可执行：
+### 安装
 
 ```bash
-git clone https://github.com/JackySummerfield/ai-workspace-improver.git \
-  ~/.agents/skills/ai-workspace-improver
+# Windows
+git clone https://github.com/JackySummerfield/ai-workspace-improver.git "%USERPROFILE%\.agents\skills\ai-workspace-improver"
+
+# macOS / Linux
+git clone https://github.com/JackySummerfield/ai-workspace-improver.git ~/.agents/skills/ai-workspace-improver
 ```
 
-不同客户端的 skill 目录可能不同；请以该客户端的官方文档或已有 skill 目录为准。若要使用完整的 workspace 健康检查，请将它安装在包含 `workspace.toml` 和 `bin/ai-workspace` 的 [ai-workspace](https://github.com/JackySummerfield/ai-workspace) 环境中。
+需要 Python 3.10+，并允许 AI 助手读取待分析的本地会话或工作区文件。W3 还需要可靠的 Token telemetry；当前可使用用户自行安装的 `ccusage` 读取 Codex session。W2 不需要历史会话。
 
-### 2. 发起第一次审查
-
-在支持的 AI assistant 中直接说：
+### 直接描述你要解决的问题
 
 ```text
 每日回顾
+
+对 ai-workspace-improver 做一次 W2 Targeted Deep Health Check，先只生成报告
+
+分析最近哪些任务最耗 Token，并给出可验证的优化实验
+
+整理这次项目中的经验和 AI bad case
 ```
 
-也可以指定焦点：
+`每日回顾` 默认进入 W1。W4 仍在规划中；现阶段会明确组合已有的知识与写作 Skills，不会假装已具备完整 Workflow。
 
-```text
-每日回顾，重点检查 tokens 和 assets
-```
+## ✅ 报告与验收
 
-首次使用不需要配置密钥、上传聊天记录或安装分析服务。审查完成后，完整结果必须直接出现在当前对话中；本地 Markdown 只是一份可追溯副本。
+一份合格的报告会讲清楚：发生了什么、为什么重要、问题是否仍存在、建议做什么，以及不处理的实际影响。统计数字和内部术语不会代替结论。
 
-### 3. 选择要执行的改动
+- **接受**：未解决事项写入 Todo，随后推进对应 Workflow 的状态。
+- **修改**：保留当前分析范围，根据反馈修订报告。
+- **拒绝**：不消耗待复盘会话，也不记录为已验收。
 
-报告中的每个发现都会包含证据、影响、最小修改与验证方式。你可以批准个别项目、要求进一步分析，或确认结束。只有在你选择完成后，相应的会话片段游标才会推进。
-
-## 🔎 工作流
-
-```mermaid
-flowchart LR
-    A["创建有边界的本地会话快照"] --> B["轻量健康检查与 token 覆盖检查"]
-    B --> C["在当前对话展示完整报告"]
-    C --> D{"用户选择"}
-    D -->|"批准某项改动"| E["预检 → 最小修改 → 验证"]
-    D -->|"确认结束"| F["仅按快照推进游标"]
-    E --> F
-```
-
-每次审查都会进行轻量资产检查。每完成 5 次审查，或你明确要求 `assets` / 深度审计时，才会读取受管资产摘要并运行更深入的冗余与错位检查；它不会启动后台任务或定时服务。
-
-## 📋 你会看到什么
-
-```markdown
-## Review summary
-- Sources: Copilot 3 logical sessions; Codex 7 logical sessions (12 segments)
-- Snapshot: review-...; not yet finalized
-
-## Runtime incidents
-- sandbox_permission ×2; recovered after approved escalation
-
-## Token coverage
-- ccusage: unavailable; Copilot Chat exact token coverage unavailable
-
-## Asset health
-- Errors: none
-- Warnings: one global-rule scope candidate
-
-## Findings
-### F-03 — Move workspace publication policy out of global guidance
-- Evidence: deterministic lint warning and inspected guidance
-- Smallest change: move the project-only rule to root AGENTS.md
-- Status: PENDING
-```
-
-报告始终包含以下部分，即使某些来源没有数据：
-
-- 覆盖范围与局限：本次读取了哪些来源，哪些来源不可用
-- workspace 健康、资产健康与运行环境事件
-- token 覆盖状态：精确数据、来源级聚合或明确的不可用说明
-- 可操作发现及待你选择的行动
+W1 默认只处理尚未验收的新会话；来源过长时会分批完成。各 Workflow 分别维护自己的运行状态，不会互相推进 cursor。复盘任务不会顺手修改其他资产，后续从 Todo 逐项实施。
 
 ## 🔐 隐私与边界
 
-| 原则 | 实际行为 |
-| --- | --- |
-| 本地优先 | 只读取本机可用的 Copilot/Codex 历史和 workspace 资产；不上传原始会话 |
-| 不保存聊天正文 | snapshot 只保存逻辑会话 ID、片段位置、时间和审计计数，不保存消息内容 |
-| 不伪造数据 | 只有 session ID 精确匹配时才归因 token；Copilot Chat 无原生 usage 时只显示消息体量代理，绝不估算成本 |
-| 不擅自改变环境 | 不自动修改资产、安装软件、运行远程脚本、提交/推送 Git、创建服务或定时任务 |
-| 人在回路 | 健康问题默认是警告和人工复核候选；只有确定性的结构损坏才视为失败 |
+- 原始聊天、命令、工具输出、凭据和 Token 不写入报告、Todo 或 Git。
+- 缺少可靠 telemetry 时会直接说明，不用字符数冒充 Token。
+- 不自动安装工具、启动服务、修复资产、提交、推送或发布。
+- 工作区健康状态只有影响实际使用或需要用户决定时，才会成为主要发现。
 
-### Token 数据
+## 🗺️ Roadmap
 
-首个可选 provider 是 [ccusage](https://github.com/ryoppippi/ccusage)。skill 只检测它是否已经存在于 `PATH`，不会调用包管理器或自动下载。缺失时会显示固定的人工安装建议与覆盖缺口；可用时才读取其 JSON 输出。未明确触发的 skill 不会被猜测归因，而会标记为未知。
+当前重点是让五个 Workflow 形成稳定、相互独立又可交接的能力：完善 W1 的多类资产识别；验证 W2 的内容、同步和卫生检查；把 W3 扩展为可接入 Codex、Hermes 等来源的 adapter；组合现有知识与写作 Skills 建设 W4；用 W5 持续校正优先级。
 
-### 资产健康
+详细阶段、验收条件和明确不做的事项见 [AI Workspace Improver Roadmap](docs/roadmap.md)。
 
-`ai-workspace lint` 将确定性损坏作为失败项，例如 wiki 索引与文件不一致、坏 wikilink、缺失的 `SKILL.md` 或 frontmatter、无效引用、陈旧 canonical 路径、未登记受管资产。规则篇幅、职责/触发词重叠、双语 README 漂移、过大或疑似重复知识默认是警告，不阻断你的发布。
-
-## 🛠️ 开发与贡献
+## 🛠️ 开发与验证
 
 ```bash
-# 在仓库根目录运行
 python -m unittest discover -s tests -v
+python scripts/validate_review_report.py reviews/review_YYYY-MM-DD.md
+python scripts/collect_chat_history.py --state-summary
 ```
 
-完整 workspace 中还可执行：
+核心 Workflow 的兼容性决策和历史沿革保存在[能力迁移矩阵](references/migration-matrix.md)，不占用用户使用说明的主线。
 
-```bash
-bin/ai-workspace lint --json
-bin/ai-workspace doctor
-```
-
-修改审查能力前，请先阅读[能力迁移矩阵](references/migration-matrix.md)。它要求每项旧能力都有明确的 `KEEP`、`REPLACE` 或 `DEPRECATE` 决策、理由和验收测试，防止“升级”再次变成破坏性重写。
-
-欢迎贡献新检查项、token provider 或来源适配器。请保持本地优先、可解释、默认不破坏用户资产，并为新增行为补充合成数据测试。
-
-## 📄 License
+## License
 
 MIT License. See [LICENSE](LICENSE).
