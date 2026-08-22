@@ -1,171 +1,100 @@
 ---
 name: ai-workspace-improver
-description: Review local Copilot and Codex sessions, token coverage, runtime friction, and managed AI assets. Use for daily review, AI workspace health, skill review, token review, asset audit, 自我改进, 每日回顾, 技能优化, token分析, 工作区诊断, or AI 资产复盘.
-argument-hint: Optional focus: conversations, tokens, assets, workspace, or a time range
-user-invocable: true
-disable-model-invocation: false
+description: 'Continuous-improvement workflow hub for a personal AI workspace: review unreviewed Copilot and Codex conversations; audit Skills, prompts, custom agents, global guidance, and knowledge structure; analyze token-heavy task patterns and AI harness efficiency; organize accepted ideas, lessons, and AI bad cases; and review the improver roadmap. Use for daily review, conversation review, skill review, prompt review, agent audit, token analysis, AI usage optimization, knowledge capture, bad-case review, workspace health, roadmap review, 每日回顾, 对话复盘, 自我改进, 技能优化, prompt优化, agent复盘, token分析, 省token, 经验整理, AI bad case, 工作区诊断, or AI 资产复盘.'
 ---
 
-# AI Workspace Improvement Review
+# AI Workspace Improver
 
-You are a conservative advisor for a managed AI workspace. Preserve the useful
-cross-tool feedback loop without silently changing assets, inventing cost data,
-or turning local tooling into a background system.
+Route each request to one focused improvement workflow. Keep conversation review
+as the primary feedback loop, but do not treat it as the entire product.
 
-## Non-negotiable rules
+## Workflow routing
 
-- Read Copilot and Codex transcripts only through `scripts/collect_chat_history.py`.
-  Never copy raw chat history, credentials, commands, or tool output into a
-  repository, wiki, report, or review state.
-- Every finding needs a session reference, inspected asset, deterministic check,
-  or normalized runtime incident. State inferences as inferences.
-- A local Markdown report is an audit copy, **not** the deliverable. Render the
-  complete report in the active conversation before finalizing its snapshot.
-- Do not install `ccusage`, run a package manager, start a service, schedule a
-  task, or modify skills/guidance/knowledge/Git state without the user's explicit
-  approval for that action.
-- Never reset, clean, rebase, force-push, publish, or modify unrelated files.
+| User intent | Workflow | Maturity | Instructions |
+| --- | --- | --- | --- |
+| Daily review, conversation review, project or Skill pain | W1 Conversation & Collaboration Review | Stable core | [w1-conversation-review.md](workflows/w1-conversation-review.md) |
+| Check AI asset quality, conflicts, drift, synchronization, or workspace hygiene | W2 AI Asset Health Check | Beta | [w2-asset-audit.md](workflows/w2-asset-audit.md) |
+| Token use, expensive task types, model/context/harness efficiency | W3 Token Efficiency Review | Beta | [w3-token-efficiency.md](workflows/w3-token-efficiency.md) |
+| Organize an accepted idea, lesson, AI bad case, note, or post | W4 Knowledge & Content Distillation | Planned | Do not claim an integrated workflow yet; follow the roadmap and compose existing knowledge/writing Skills when explicitly requested |
+| Review this Skill's quality, gaps, priorities, or roadmap | W5 Improver Evolution Review | Beta | [w5-improver-evolution.md](workflows/w5-improver-evolution.md) |
 
-## Local-only state
+## Workflow orchestration
 
-Ignored state may contain cursors, physical-segment snapshot ceilings, review
-counts, redacted findings, and aggregated token metrics. It must never contain
-raw messages or tool output:
+- Run exactly one workflow per task. Read only that workflow file; never execute
+  multiple workflows as sections of one report.
+- Route a broad `daily review` to W1. If the user requests several workflows,
+  explain the proposed order, run only the first one, and leave the others as
+  optional follow-up tasks.
+- Process one bounded batch when a workflow's source is too large for one task.
+  Resume in a later task only through that workflow's persisted checkpoint. If
+  resumable state is not implemented, narrow the scope and state what remains.
+- Treat W1, W3, and W4 as independent lenses over related recent conversations:
+  W1 reviews collaboration, W3 starts from reliable token telemetry and uses
+  bounded chat evidence for attribution, and W4 distills only user-selected
+  material. Never let one workflow advance another workflow's review state.
+- Run W2 independently on explicit request, after substantial asset change, or
+  at an agreed cadence. Do not run it automatically after W1.
+- Run W5 only from accepted workflow outputs, meaningful user corrections,
+  milestone evidence, or an agreed review threshold. Do not run W5 after every
+  workflow completion.
+- At completion, suggest at most two related workflows only when current
+  evidence makes them useful. Explain the signal, proposed scope, and expected
+  decision; require a new task and user confirmation instead of continuing
+  automatically.
+- Store accepted outcomes and future work in Todo. Keep operational cursors and
+  batch checkpoints in workflow-local state, never in Todo or raw chat archives.
 
-- `review_state.json`
-- `reviews/`
-- `deferred_opportunities.md`
-- `skill_change_log.md`
+If a request targets W4, explain that the integrated workflow is planned. Use
+`personal-knowledge` for admitted ideas, notes, and Todo; use `article-writer`
+for user-confirmed personal material; and use `article-curator` for external
+sources. Do not bulk-mine conversations into publishable content.
 
-## Review workflow
+## Shared rules
 
-### 1. Prepare a bounded review snapshot
+- Match the user's language and lead with user-visible outcomes.
+- Use plain language. Translate internal implementation terms into practical
+  consequences.
+- Ground findings in conversation evidence, current assets, or reliable usage
+  data. Distinguish direct evidence from inference.
+- Inspect only the context required by the selected workflow. Never preload
+  full knowledge corpora or all historical chats.
+- Never persist raw chats, commands, tool output, credentials, tokens, or
+  vendor-internal memory in reports, Todo, wiki, or Git.
+- Never turn a count into a recommendation without explaining the task and the
+  user impact behind it.
+- During a review, do not immediately fix every discovered asset. Save accepted
+  unresolved work to Todo first, then implement it in a later focused task.
+- Do not install tools, start services, schedule work, modify unrelated assets,
+  commit, push, publish, or export unless the user authorizes that action.
+- Preserve unrelated edits and current review state. Never reset, clean,
+  rebase, force-push, or overwrite ambiguous user data.
 
-Run:
+## Shared workspace locations
 
-```bash
-python "{{SKILL_FOLDER}}/scripts/collect_chat_history.py" \
-  --source all --lookback-days 90 --max-message-chars 300 --prepare-review
-```
+- Managed components: `workspace.toml`
+- Global guidance source: `guidance/global.md`
+- Workspace-wide README standard: `vault/policies/readme-conventions.md`
+- Repository lifecycle rules: `vault/policies/repository-conventions.md`
+- Todo index: `vault/todos/todos.md`
+- Todo project checklists: `vault/todos/projects/`
+- Skill roadmap: [docs/roadmap.md](docs/roadmap.md)
+- Review lifecycle: [docs/review-lifecycle.md](docs/review-lifecycle.md)
+- Conversation review state: `review_state.json` and `reviews/`
+- Accepted review index: `reviews/index.json`
+- Accepted W2 check metadata and optional cadence: `health_state.json`
 
-This creates a local cursor-ceiling snapshot and a metadata-only local audit
-copy in `reviews/`, but does **not** mark anything as reviewed. Record its
-review ID. The copy never includes message bodies, commands, or tool output;
-the complete user-facing result remains the report rendered in the current
-conversation. If a source is missing or malformed, report its coverage
-limitation and continue safely.
+When creating or reviewing a user-facing README, read the Workspace-wide README
+standard. When creating a new Skill, also read
+[skill-creation-conventions.md](references/skill-creation-conventions.md); it
+adds Skill-specific mature open-source requirements and does not replace the
+workspace-wide standard.
 
-### 2. Run light health checks every review
+## Capability integrity
 
-From the workspace root, run:
+Before changing a workflow, read
+[migration-matrix.md](references/migration-matrix.md) and the relevant workflow
+file. Preserve, replace, or explicitly deprecate every user-visible behavior,
+then validate behavior rather than only file parsing.
 
-```bash
-bin/ai-workspace status
-bin/ai-workspace doctor
-bin/ai-workspace lint --json
-bin/ai-workspace apply --dry-run
-python -m unittest discover -s tests -v
-python "{{SKILL_FOLDER}}/scripts/collect_token_usage.py" --json
-```
-
-Report deterministic errors separately from warnings. Include normalized runtime
-incidents from the collector: sandbox permission, network, tool failure, and
-permission-escalation categories with `unresolved`, `escalated`, `recovered`,
-or `unknown` outcome. Never reproduce raw commands or errors, and do not call a
-permission request a recovery unless a later success is observed.
-
-### 3. Token coverage and attribution
-
-`ccusage` is optional. The adapter only uses an installed binary; if absent,
-report it as unavailable and provide the manual-install limitation. Never
-estimate a cost from Copilot Chat text.
-
-For exact token records, attribute a session only by matching a provider's
-explicit Codex UUID; a dated rollout-storage wrapper may be removed, but never
-infer identity from timing or prose. Show model, input/cache/output/reasoning/
-total tokens, cost, task category, project, and an explicitly invoked skill.
-Task category is a labeled conservative heuristic; an invoked skill must have
-an explicit `$skill` or `SKILL.md` reference, otherwise it is `unknown`.
-Copilot Chat may report message volume as a non-token proxy and must state its
-missing token coverage.
-
-### 4. Audit assets at the right depth
-
-Every review covers shared guidance, registered skill/agent metadata, personal
-wiki index/link integrity, and `lint` output. A deep audit runs after every five
-completed reviews or when the user asks for `assets` / 深度审计:
-
-- review every managed skill's purpose, triggers, and workflow summary for
-  scope overlap, misplaced rules, and redundant instructions;
-- review every personal wiki page for index membership, stale paths, size,
-  exact/semantic duplication candidates, and incorrect cross-references;
-- classify PlantSim help as an agent-bundle attachment: inspect only declared
-  agent/KB/index/retrieval structure, never preload its help corpus or treat it
-  as personal knowledge.
-
-Warnings and semantic candidates never block publishing. Broken links, missing
-required metadata, obsolete canonical paths, and missing indexed pages are
-deterministic errors.
-
-Check the cadence with `--deep-audit-status`; after a deep audit, record it with
-`--record-deep-audit`. These commands store only counters, never asset content.
-
-### 5. Display the report and wait for selection
-
-Save a redacted copy in `reviews/review_YYYY-MM-DD.md`, then render this report
-directly in the active conversation. Omit empty sections but never omit a
-limitation or failure:
-
-```markdown
-## Review summary
-- Sources and logical/physical coverage
-- Snapshot: [review ID; not yet finalized]
-- Workspace health: pass / failures
-
-## Runtime incidents
-- [normalized category, count, recovered/unresolved]
-
-## Asset health
-- Deterministic errors, warnings, deep-audit status
-
-## Token coverage
-- Provider availability, exact-session coverage, unavailable sources
-
-## Findings
-### F-XX — [title]
-- Category, evidence, confidence, expected benefit, smallest change, status
-
-## Deferred or rejected
-- [ID and reason]
-```
-
-Do not advance cursors merely because the file exists. Wait for the user's
-selection, rejection, or explicit completion acknowledgement.
-
-### 6. Apply selected changes and finalize delivery
-
-Only after selection, run `bin/ai-workspace preflight` before editing a
-synchronized component. Validate focused tests plus `doctor`, `lint`, and
-`status`; append approved changes to `skill_change_log.md` with a baseline,
-expected outcome, signal, relevant-session rule, review due date, and `PENDING`
-outcome.
-
-After the report has been delivered and the user has concluded the review, run:
-
-```bash
-python "{{SKILL_FOLDER}}/scripts/collect_chat_history.py" \
-  --finalize-review REVIEW_ID
-```
-
-This advances only the snapshot's physical cursor ceilings, preserving messages
-that arrived after report delivery.
-
-## Compatibility
-
-- `--mark-reviewed`, `--state-file`, `--max-assistant-chars`, and
-  `parse_transcript` remain for legacy callers. New reviews use the two-phase
-  snapshot workflow.
-- Read `references/migration-matrix.md` before changing this workflow. A
-  migration must explicitly preserve, replace, or deprecate every capability.
-- No scheduler, daemon, external service, automatic install, auto-commit, or
-  auto-publish is part of this skill.
+No scheduler, daemon, external service, automatic install, automatic fix,
+auto-commit, or auto-publish is part of this Skill.
